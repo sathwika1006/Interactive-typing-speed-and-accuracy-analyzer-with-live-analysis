@@ -1,0 +1,228 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  padding: 30px;
+}
+
+.container {
+  width: 90%;
+  max-width: 850px;
+  background: #fff;
+  padding: 25px 35px;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #444;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Style select elements with visible background and color */
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Force color to be visible without hover */
+select option {
+  color: #000; 
+}
+
+/* Start button */
+#startBtn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #43cea2, #185a9d);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#startBtn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #185a9d, #43cea2);
+}
+
+/* Timer */
+.timer-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 25px 0;
+}
+
+.timer-circle {
+  width: 100px;
+  height: 100px;
+  border: 6px solid #667eea;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(102,126,234,0.5); }
+  70% { box-shadow: 0 0 0 15px rgba(102,126,234,0); }
+  100% { box-shadow: 0 0 0 0 rgba(102,126,234,0); }
+}
+
+.timer-text {
+  font-size: 28px;
+  color: #333;
+  font-weight: bold;
+}
+
+/* Stats */
+#stats {
+  display: flex;
+  justify-content: space-around;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+/* Typing Text Display */
+#textDisplay {
+  background: #fafafa;
+  border: 2px solid #ddd;
+  padding: 15px;
+  border-radius: 8px;
+  min-height: 120px;
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.correct { color: #00c853; }
+.wrong { color: #d50000; }
+
+/* Typing Input */
+#textInput {
+  width: 100%;
+  height: 120px;
+  border-radius: 8px;
+  border: 2px solid #ccc;
+  padding: 10px;
+  font-size: 16px;
+  resize: none;
+  transition: 0.3s;
+}
+
+#textInput:focus {
+  border-color: #667eea;
+  outline: none;
+  box-shadow: 0 0 8px rgba(102,126,234,0.4);
+}
+
+#textInput:disabled {
+  background: #eef2ff;
+  border-color: #667eea;
+  color: #777;
+}
+
+/* Results Section */
+#results {
+  background: #f8f8ff;
+  border-left: 4px solid #667eea;
+  padding: 10px 15px;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+}
+
+#results h2 {
+  margin-top: 0;
+  color: #444;
+}
+
+#trainer em {
+  color: #764ba2;
+}
+
+/* Analytics Section */
+#analytics {
+  margin-top: 20px;
+}
+
+#progressBars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 100px;
+  margin-top: 10px;
+}
+
+.bar {
+  width: 20px;
+  background: linear-gradient(180deg, #43cea2, #185a9d);
+  border-radius: 4px;
+  transition: height 0.5s ease, background 0.5s ease;
+}
+
+.bar:hover {
+  background: linear-gradient(180deg, #667eea, #764ba2);
+}
+
+/* Confetti Animation */
+.confetti {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: red;
+  opacity: 0.8;
+  border-radius: 50%;
+  animation: fall 3s linear forwards;
+  z-index: 999;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) translateX(calc(-50vw + 100 * var(--x))) rotate(720deg);
+    opacity: 0;
+  }
+}

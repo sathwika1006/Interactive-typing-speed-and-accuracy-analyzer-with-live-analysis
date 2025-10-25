@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typing Speed & Accuracy Tester</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Typing Speed & Accuracy Tester</h1>
+
+    <div class="top-bar">
+      <select id="modeSelect">
+        <option value="timed">Timed (60s)</option>
+        <option value="paragraph">Paragraph</option>
+        <option value="zen">Zen Mode</option>
+      </select>
+
+      <select id="lengthSelect">
+        <option value="small">Small</option>
+        <option value="medium" selected>Medium</option>
+        <option value="large">Large</option>
+      </select>
+
+      <button id="startBtn">Start Test</button>
+    </div>
+
+    <div class="timer-container">
+      <div class="timer-circle">
+        <div class="timer-text" id="time">60</div>
+      </div>
+    </div>
+
+    <div id="stats">
+      <p>WPM: <span id="wpm">0</span></p>
+      <p>Accuracy: <span id="accuracy">100</span>%</p>
+    </div>
+
+    <div id="textDisplay"></div>
+    <textarea id="textInput" placeholder="Start typing here..." disabled></textarea>
+
+    <div id="results">
+      <h2>Session Summary</h2>
+      <p id="summary"></p>
+      <div id="trainer"></div>
+    </div>
+
+    <div id="analytics">
+      <h2>Progress Analytics</h2>
+      <div id="progressBars"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
